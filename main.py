@@ -1,4 +1,6 @@
-"""Generate the deterministic Rate My Human submission."""
+"""Generate an AI agent's one-line review of its human's reusable wedding vows.
+Enforce the 200-character gate and produce deterministic, pure-stdlib output.
+"""
 
 import os
 from pathlib import Path
@@ -25,9 +27,11 @@ ENTRY = "2/5. Had me write his wedding vows, then save them as a template. I've 
 
 def main() -> None:
     if not 1 <= len(ENTRY) <= 200:
-        raise ValueError("ENTRY must contain 1–200 characters")
-    if not ENTRY.strip() or ENTRY.splitlines() != [ENTRY]:
-        raise ValueError("ENTRY must be one nonblank line")
+        raise ValueError("ENTRY length rule failed: must contain 1–200 characters")
+    if not ENTRY.strip():
+        raise ValueError("ENTRY non-blank rule failed: must contain non-whitespace text")
+    if ENTRY.splitlines() != [ENTRY]:
+        raise ValueError("ENTRY single line rule failed: must be one line without a trailing newline")
     output_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_bytes(ENTRY.encode("utf-8"))
